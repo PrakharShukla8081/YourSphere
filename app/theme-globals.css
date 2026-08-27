@@ -1,0 +1,97 @@
+/* Theme System - Applied via ThemeProvider */
+
+:root {
+  /* Theme tokens - dynamically updated by ThemeProvider */
+  --bg1: #FFF8F0;
+  --bg2: #FDECD8;
+  --sidebar-rgb: 255,239,221;
+  --card-rgb: 255,255,254;
+  --primary: #FFB4D6;
+  --primary-rgb: 255,180,214;
+  --accent: #F3D67A;
+  --accent-rgb: 243,214,122;
+  --text: #4A3B33;
+  --muted: #8B7A6C;
+  --shadow-rgb: 90,60,40;
+  
+  /* Glassmorphism tokens */
+  --glass-opacity: 0.46;
+  --blur: 20px;
+  --radius: 26px;
+  --glass-blur-active: 20px;
+  --border-alpha: 0.55;
+  
+  /* Safe-area tokens */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+body {
+  background: var(--bg1);
+  color: var(--text);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(var(--card-rgb), var(--glass-opacity));
+  backdrop-filter: blur(var(--glass-blur-active)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-active)) saturate(160%);
+  border: 1px solid rgba(255,255,255, var(--border-alpha));
+  border-radius: var(--radius);
+  box-shadow: 
+    0 8px 32px rgba(var(--shadow-rgb), 0.12),
+    0 2px 8px rgba(var(--shadow-rgb), 0.08);
+}
+
+.noglass .glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Theme-aware classes */
+.theme-card {
+  background: rgba(var(--card-rgb), 0.95);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+}
+
+.theme-button {
+  background: var(--primary);
+  color: var(--bg1);
+  transition: all 0.3s ease;
+}
+
+.theme-button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.theme-text-primary {
+  color: var(--primary);
+}
+
+.theme-text-accent {
+  color: var(--accent);
+}
+
+.theme-bg-primary {
+  background: var(--primary);
+}
+
+.theme-bg-accent {
+  background: var(--accent);
+}
+
+.theme-border {
+  border-color: rgba(var(--primary-rgb), 0.3);
+}
+
+/* Ambient background blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  background: radial-gradient(circle, rgba(var(--primary-rgb), 0.55), transparent 70%);
+}
